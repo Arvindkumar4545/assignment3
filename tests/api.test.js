@@ -425,7 +425,7 @@ describe('Production bootstrap', () => {
         bootstrapAdmin: {
           name: 'Render Administrator',
           email: 'ADMIN@COLLEGE.EDU',
-          password: 'StrongAdmin@123'
+          password: 'long-password'.repeat(3)
         }
       }), true);
 

@@ -69,10 +69,10 @@ The included [`render.yaml`](./render.yaml) deploys the frontend and API togethe
 
 1. Push the project to a GitHub repository.
 2. In Render, choose **New → Blueprint**, connect the repository, and apply the `render.yaml` blueprint.
-3. Set `BOOTSTRAP_ADMIN_NAME`, `BOOTSTRAP_ADMIN_EMAIL`, and `BOOTSTRAP_ADMIN_PASSWORD` in Render's environment settings. Use a strong password that meets the signup rules. Do not commit these values.
-4. Wait for the deploy to pass its `/api/health` check, then open the Render service URL.
+3. The first production start creates a `CampusPulse Admin` account with email `admin@college.edu`. Render generates the initial admin password and stores it in the service's `BOOTSTRAP_ADMIN_PASSWORD` environment variable. Retrieve it from Render's Environment page; do not commit or share it.
+4. Wait for the deploy to pass its `/api/health` check, then open the Render service URL and sign in. Change the generated password after signing in.
 
-The blueprint generates a persistent `JWT_SECRET` and enables secure cookies. The first production start creates only the configured admin account; it does not create the publicly documented demo accounts.
+The blueprint generates a persistent `JWT_SECRET` and enables secure cookies. Production creates only this administrator; it does not create the publicly documented demo accounts.
 
 For real use, switch to persistent storage before entering valuable data. A persistent SQLite file requires a Render plan that supports a persistent disk; alternatively, migrate the app to a managed database.
 

@@ -14,12 +14,13 @@ function seedProductionAdmin(db, bootstrapAdmin) {
   const normalizedEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
   const validPassword =
     typeof password === 'string' &&
-    password.length >= 8 &&
     password.length <= 72 &&
-    /[A-Z]/.test(password) &&
-    /[a-z]/.test(password) &&
-    /[0-9]/.test(password) &&
-    /[^A-Za-z0-9]/.test(password);
+    (password.length >= 32 ||
+      (password.length >= 8 &&
+        /[A-Z]/.test(password) &&
+        /[a-z]/.test(password) &&
+        /[0-9]/.test(password) &&
+        /[^A-Za-z0-9]/.test(password)));
 
   if (
     typeof name !== 'string' ||
@@ -30,7 +31,7 @@ function seedProductionAdmin(db, bootstrapAdmin) {
     !validPassword
   ) {
     throw new Error(
-      'Production setup requires BOOTSTRAP_ADMIN_NAME, a valid BOOTSTRAP_ADMIN_EMAIL, and a strong BOOTSTRAP_ADMIN_PASSWORD (8-72 characters with uppercase, lowercase, number, and symbol).'
+      'Production setup requires BOOTSTRAP_ADMIN_NAME, a valid BOOTSTRAP_ADMIN_EMAIL, and a BOOTSTRAP_ADMIN_PASSWORD that is at least 32 characters or meets the standard password rules.'
     );
   }
 
